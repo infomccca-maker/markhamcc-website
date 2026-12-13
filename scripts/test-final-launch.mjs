@@ -15,12 +15,13 @@ for(const file of files){
  const canonical=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
  assert.equal(canonical.length,file==='404.html'?0:1,file);
  if(canonical.length){assert.ok(canonical[0][1].startsWith('https://markhamcc.ca/'),file);assert.ok(!canonical[0][1].endsWith('.html'),file+' redirecting canonical');assert.ok(html.includes(`property="og:url" content="${canonical[0][1]}"`),file+' mismatched share URL');canonicals++;}
- assert.ok(!/class="button register"/.test(html),file+' unexpected active registration');
+ // Only the owner-opened Ramadan Connect 2027 registration may show an active Register Now button.
+  for(const a of html.matchAll(/<a class="button register" href="([^"]+)"/g))assert.equal(a[1],'https://rc2027.markhamcc.ca/',file+' unexpected active registration');
  contacts+=(html.match(/class="button registration-contact"/g)||[]).length;
  for(const a of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g))if(a[1]===GENERAL_DONATION_URL){donations++;assert.match(a[0],/target="_blank"/);assert.match(a[0],/rel="noopener noreferrer"/);}
 }
 assert.equal(files.length,29);assert.equal(contacts,24);assert.equal(donations,62);assert.equal(canonicals,28);
-const records=loadRecords(),rc=records.find(r=>r.id==='ramadan-2027');assert.equal(rc.status,'Coming Soon');assert.equal(registrationState(rc).active,false);assert.equal(rc.registrationUrl,'');
+const records=loadRecords(),rc=records.find(r=>r.id==='ramadan-2027');assert.equal(rc.status,'Open');assert.equal(registrationState(rc).active,true);assert.equal(rc.registrationUrl,'https://rc2027.markhamcc.ca/');
 const sitemap=fs.readFileSync('dist/sitemap.xml','utf8'),urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.equal(urls.length,27);assert.equal(new Set(urls).size,27);assert.ok(!sitemap.includes('/404.html'));assert.ok(!sitemap.includes('/ramadan-2027.html'));
 assert.ok(urls.every(url=>!url.endsWith('.html')));
 assert.ok(urls.includes('https://markhamcc.ca/contact'));
@@ -35,4 +36,4 @@ for(const name of ['Content-Security-Policy','X-Content-Type-Options','X-Frame-O
 const publicMode=process.env.SITE_MODE==='public';assert.equal(headers.includes('X-Robots-Tag: noindex'),!publicMode);assert.equal(robots.includes('Disallow: /'),!publicMode);if(publicMode)assert.ok(robots.includes('Allow: /')&&robots.includes('Sitemap: https://markhamcc.ca/sitemap.xml'));
 const response=await onRequest({request:new Request('https://preview.invalid/api/contact'),env:{}});assert.equal(response.status,200);assert.deepEqual(await response.json(),{enabled:false,siteKey:null});
 for(const f of ['functions','lib','data','.env','.dev.vars'])assert.equal(fs.existsSync('dist/'+f),false);
-console.log(`PASS final launch: ${files.length} footer credits, ${canonicals} canonical tags, ${urls.length} sitemap URLs, ${contacts} enquiries, ${donations} donation links, RC2027 inactive, ${publicMode?'public':'preview'} indexing/security and disabled Function entry.`);
+console.log(`PASS final launch: ${files.length} footer credits, ${canonicals} canonical tags, ${urls.length} sitemap URLs, ${contacts} enquiries, ${donations} donation links, RC2027 registration open, ${publicMode?'public':'preview'} indexing/security and disabled Function entry.`);

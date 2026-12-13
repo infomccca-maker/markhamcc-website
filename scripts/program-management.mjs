@@ -8,6 +8,8 @@ export function validRegistrationUrl(record){
   if(url.protocol!=='https:'||url.username||url.password||url.port)return false;
   // All Zeffy donation campaigns are excluded, including query/fragment variants.
   if(record.registrationProvider==='Zeffy')return ['zeffy.com','www.zeffy.com'].includes(url.hostname)&&/^\/(?:en-CA|fr-CA|en-US)\/ticketing\/[^/]+\/?$/.test(url.pathname);
+  // MCC's own Ramadan Connect 2027 registration site.
+  if(record.registrationProvider==='MCC')return url.href==='https://rc2027.markhamcc.ca/';
   if(record.registrationProvider==='Microsoft Forms'){
    if(url.hostname==='forms.office.com'||url.hostname==='forms.cloud.microsoft')return /^\/r\/[A-Za-z0-9_-]+\/?$/.test(url.pathname)||(/^\/Pages\/ResponsePage\.aspx$/i.test(url.pathname)&&!!url.searchParams.get('id'));
   }
@@ -24,7 +26,7 @@ export function validateRecords(records){
   if(!['program','event','hub'].includes(r.kind))fail('kind must be program, event or hub');
   if(!['Youth & Sports','Seniors & Wellness','Skills & Discovery','Ramadan Connect','Aaniin Community Hub','Community Events'].includes(r.category))fail('category must match an existing MCC category');
   if(![null,'Open','Coming Soon','Closed','Completed'].includes(r.status))fail('status must be Open, Coming Soon, Closed, Completed or null (unverified)');
-  if(![null,'Microsoft Forms','Zeffy'].includes(r.registrationProvider))fail('registrationProvider must be Microsoft Forms, Zeffy or null');
+  if(![null,'Microsoft Forms','Zeffy','MCC'].includes(r.registrationProvider))fail('registrationProvider must be Microsoft Forms, Zeffy, MCC or null');
   if(typeof r.registrationUrl!=='string')fail('registrationUrl must be a string (empty when unknown)');
   if(r.registrationUrl&&!validRegistrationUrl(r))fail('registration URL must be an HTTPS Forms response link or Zeffy ticketing link matching its provider; donation URLs are forbidden');
   if(!/^(?:[a-z0-9-]+\.html|\/(?:[a-z0-9-]+\/)+)(?:#[A-Za-z0-9-]+)?$/.test(r.detailPageUrl))fail('detailPageUrl must be a local HTML page or permanent directory URL, optionally with an anchor');
@@ -39,7 +41,7 @@ export function validateRecords(records){
 }
 export function loadRecords(file='data/programs.json'){return validateRecords(JSON.parse(fs.readFileSync(file,'utf8')).records)}
 export function registrationState(record){
- if(record.status==='Open'&&record.registrationApproved!==false&&validRegistrationUrl(record))return {active:true,message:'Registration open'};
+ if(record.status==='Open'&&record.registrationApproved!==false&&validRegistrationUrl(record))return {active:true,message:record.registrationProvider==='MCC'?'Registration Now Open':'Registration open'};
  return {active:false,message:record.status==='Coming Soon'?'Coming soon — registration is not open.':record.status==='Closed'?'Registration closed.':record.status==='Completed'?'Completed — registration has ended.':record.status==='Open'?'Registration information will be available once confirmed.':'Registration availability is awaiting confirmation.'};
 }
 export function registrationMarkup(record){

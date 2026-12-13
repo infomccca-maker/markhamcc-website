@@ -259,25 +259,30 @@
       "kind": "event",
       "name": "Ramadan Connect 2027",
       "category": "Ramadan Connect",
-      "description": "Upcoming information; schedule not yet announced.",
-      "status": "Coming Soon",
+      "description": "Islamic competitions, youth Iftars, the Grand Finale and Eid Bazaar, and a Seniors Eid Lunch.",
+      "status": "Open",
       "startDate": null,
       "endDate": null,
       "ageEligibility": null,
       "registrationFee": null,
-      "registrationUrl": "",
-      "registrationProvider": null,
+      "registrationUrl": "https://rc2027.markhamcc.ca/",
+      "registrationProvider": "MCC",
       "approvedPhotograph": null,
       "detailPageUrl": "/ramadan-connect/2027/",
       "detailSection": "P5.6",
       "year": 2027,
       "eventDetails": {
-        "introduction": "Ramadan Connect brings families, youth and communities together through meaningful experiences, cultural celebrations and opportunities to connect during the spirit of Ramadan. Building on our previous events, MCC is preparing another exciting community celebration for 2027.",
+        "introduction": "Celebrating Faith, Family and Community. Join us for inspiring Islamic competitions, youth Iftars, community celebrations and meaningful opportunities to connect and serve.",
         "pastIntroduction": "Explore verified memories, highlights and community stories from Ramadan Connect 2027 on this permanent event page.",
-        "registrationMessage": "Registration Opening Soon. We're preparing Ramadan Connect 2027 and will share registration details as activities are finalized. Stay connected for updates.",
-        "volunteerText": "Ramadan Connect is made possible through the dedication of community volunteers. Opportunities to support RC 2027 will be shared as planning progresses.",
-        "announcements": [],
-        "schedule": [],
+        "registrationMessage": "Registration Now Open. Competitions are free. Register and read the rules at rc2027.markhamcc.ca.",
+        "volunteerText": "Ramadan Connect is made possible through the dedication of community volunteers. To volunteer or sponsor, email info@markhamcc.ca or WhatsApp 437-907-1700.",
+        "announcements": [{"approved": true, "text": "Registration Now Open for Ramadan Connect 2027."}],
+        "schedule": [
+          {"approved": true, "date": "2027-02-14", "title": "Youth Iftar", "time": "4:30 to 7:30 p.m.", "location": "Muslim Welfare Canada (MWC)"},
+          {"approved": true, "date": "2027-02-21", "title": "Interfaith Youth Iftar and competition semi-finals", "time": "Iftar 4:30 to 8:00 p.m.; semi-finals planned from 3:00 p.m.", "location": "Rouge River Community Centre, 120 Rouge Bank Drive, Markham"},
+          {"approved": true, "date": "2027-03-20", "title": "Grand Finale and Eid Bazaar", "location": "Masjid Darul Iman, 1330 Castlemore Avenue, Markham"},
+          {"approved": true, "date": "2027-03-20", "title": "Seniors Eid Lunch and Appreciation Celebration", "time": "Arrive 2:00 p.m.", "location": "Masjid Darul Iman, 1330 Castlemore Avenue, Markham"}
+        ],
         "activities": [],
         "sponsors": [],
         "photos": [
@@ -291,7 +296,7 @@
           {
             "asset": "ramadan-rc2026-bazaar",
             "alt": "Community members at the Ramadan Connect 2026 bazaar",
-            "caption": "Ramadan Connect 2026 bazaar — a historical photograph, not a confirmed 2027 event.",
+            "caption": "Ramadan Connect 2026 bazaar.",
             "section": "RC27.5",
             "approved": true
           }
