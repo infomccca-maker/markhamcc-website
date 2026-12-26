@@ -1,20 +1,27 @@
 import {petLogo,petGallery} from './pet-plant-media.mjs';
 import {registrationMarkup,sessionFacts} from './program-management.mjs';
+import {ideaBody,IDEA_TITLE} from './page-parts.mjs';
+// Khurshid Chishti founded and leads Pet Plant. MCC's team works alongside; never describe it as founded or owned by MCC.
+// The growth list holds completed activities only. Ideas for a coming year stay in PP.8 until they take place.
 export function petPlantPage({record,intro,section,cards,link}){
- const approved={status:'Approved',decision:'MCC-supplied Pet Plant narrative; founder/current lead Khurshid Chishti. Supplied Pet Plant photos approved for public use by MCC; no unverified figures. See PET_PLANT_REVIEW.md.'};
+ const approved={status:'Approved',decision:'Founder and continuing lead: Khurshid Chishti. Owner-supplied December 2026 wording. Supplied Pet Plant photos approved for public use by MCC; no unverified figures.'};
  const part=(id,title,body)=>section(id,title,body,approved);
- return '<div class="pet-plant-page">'+intro('PET PLANT PROGRAM','Growing Plants. Nurturing Connections.','A seniors wellness initiative, originally founded by Khurshid Chishti').replace('class="page-intro"','class="page-intro pet-intro"').replace('<p class="eyebrow">','<div><p class="eyebrow">').replace('</section>','</div>'+petLogo(true)+'</section>')+
- part(record.detailSection,'Pet Plant Program',`<p>The Pet Plant Program is a community gardening and seniors wellness initiative founded and actively led by Khurshid Chishti.</p><p>Through his continued dedication, the program encourages seniors to stay active, connect with nature, share gardening knowledge and build meaningful friendships.</p><p>Markham Community Connect proudly supports the initiative by providing volunteers, community outreach, coordination and assistance with activities.</p><p>Khurshid Chishti continues to lead the program, with MCC volunteers working alongside him to help it grow.</p>`)+
- part('PP.1','The Story Behind Pet Plant',`<p>The Pet Plant Program began through Khurshid Chishti's passion for gardening, community wellness and sharing knowledge with others.</p><p>His vision is to encourage seniors to experience the joy of planting, caring for nature and connecting with their community.</p><p>Over time, the initiative has created opportunities for community members to participate, learn and share experiences through gardening.</p>`)+
- part('PP.2','Meet the Person Behind Pet Plant',`<div class="pet-leader"><p class="pet-leader-name">Khurshid Chishti</p><p class="pet-role">Founder &amp; Current Program Lead — Khurshid Chishti</p><p>Khurshid Chishti originally established the Pet Plant Program and continues to lead its activities today.</p><p>His commitment to gardening, community participation and seniors wellness remains central to the initiative.</p><p>MCC recognizes his leadership and is pleased to support the program through volunteers, outreach and organizational assistance.</p></div>`)+
- part('PP.3','What Participants Can Experience',cards([
- ['Gardening & Plant Care','Learning about planting, growing and caring for plants.'],
- ['Healthy & Active Living','Encouraging enjoyable, hands-on activities and connection with nature.'],
- ['Friendship & Social Connection','Creating opportunities for seniors to meet, participate and share experiences.'],
- ['Sharing Knowledge','Encouraging gardening conversations, practical learning and intergenerational knowledge sharing.']]))+
- part('PP.4','Pet Plant in the Community','<p>Plant-sharing and gardening conversations offer opportunities for community members to connect, exchange knowledge and participate together. The initiative brings people together around the care of plants and a shared interest in nature.</p>')+
+ return '<div class="pet-plant-page">'+intro('PET PLANT PROGRAM','Growing Plants. Nurturing Connections.','Founded and led by Khurshid Chishti, with MCC’s team, advisers and volunteers working alongside him.').replace('class="page-intro"','class="page-intro pet-intro"').replace('<p class="eyebrow">','<div><p class="eyebrow">').replace('</section>','</div>'+petLogo(true)+'</section>')+
+ part(record.detailSection,'One person’s idea. A growing community effort.',`<p class="lead">Pet Plant began with Khurshid Chishti’s passion for gardening and bringing people together. His commitment gave the initiative its roots.</p><p>Working alongside him, MCC’s team, advisers and volunteers have helped create more opportunities for people to participate, connect and contribute.</p>`)+
+ part('PP.2','The person behind Pet Plant',`<div class="pet-leader"><p class="pet-leader-name">Khurshid Chishti</p><p class="pet-role">Founder and program lead</p><p>Khurshid started Pet Plant and continues to lead it. He shares practical gardening knowledge and encourages seniors to stay active, enjoy growing something and make friends along the way.</p></div>`)+
+ part('PP.5','How MCC helps it grow',cards([
+  ['Coordination','Helping to plan activities, spaces and supplies.'],
+  ['Outreach','Letting seniors and families know what is happening.'],
+  ['Community connections','Bringing Pet Plant into gatherings, workshops and markets.'],
+  ['Practical support','Volunteers who set up, carry plants and welcome people.']]))+
+ part('PP.1','How it has grown',`<ol class="journey pet-journey"><li><strong>2024</strong><p>An early Pet Plant gathering in September, bringing people together around plants.</p></li><li><strong>2025</strong><p>Growing at a community garden plot, and a community farmers’ market with Pet Plant at Featherstone Park in August.</p></li><li><strong>Today</strong><p>Khurshid continues to lead Pet Plant, with MCC’s team, advisers and volunteers alongside him.</p></li></ol>`)+
+ part('PP.3','What you can enjoy',cards([
+ ['Gardening and plant care','Learn how to plant, grow and look after something of your own.'],
+ ['Gentle activity','Get outdoors and keep moving at a comfortable pace.'],
+ ['Good company','Meet other seniors and share a conversation.'],
+ ['Shared knowledge','Swap tips across generations and gardening traditions.']]))+
  part('PP.7','Pet Plant in Action',petGallery())+
- part('PP.5','Growing Together with MCC',`<p>Khurshid Chishti leads the Pet Plant Program. MCC works alongside him, supporting the initiative through:</p><ul><li>Volunteer participation</li><li>Program coordination assistance</li><li>Community outreach</li><li>Event and activity support</li><li>Connections with community members</li></ul>${link('Explore Seniors & Wellness','programs.html#P3-2')}`)+
- part(record.registrationSection,'Participation & enquiries',`${sessionFacts(record)}${registrationMarkup(record)}`)+
- part('PP.6','Grow With Us.',`<p class="lead">Interested in gardening, community connection or supporting the Pet Plant Program? Contact MCC to learn more about upcoming opportunities and how you can get involved.</p>${link('Ask About Pet Plant','/contact.html?subject=registration&amp;program=pet-plant')}`)+'</div>';
+ part('PP.8','What could come next',`<p>Khurshid and MCC would like to offer more planting activities in 2027. These are ideas at this stage. Dates and places will be shared here once they are confirmed.</p>`)+
+ part(record.registrationSection,'Take part or lend a hand',`<p>Ask about the next activity, or tell MCC if you would like to help with planting, setup or outreach.</p>${sessionFacts(record)}${registrationMarkup(record)}`)+
+ part('PP.6',IDEA_TITLE,ideaBody(link))+'</div>';
 }

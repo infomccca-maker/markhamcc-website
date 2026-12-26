@@ -12,7 +12,7 @@ const paths = {
 const icon=(name,color)=>`<span class="card-icon ${color}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg></span>`;
 export function refineHome(html){
  const icons={
-  'All Ages':['people','blue'], 'Community':['community','mint'], 'Together':['heart','orange'],
+  'Who it is for':['people','blue'], 'Where we meet':['community','mint'], 'How to join':['heart','orange'],
   'Upcoming Events':['calendar','orange'], 'Community Celebrations':['spark','blue'], 'Event Highlights':['photo','mint'],
   'Youth & Families':['people','blue'], 'Seniors & Connection':['leaf','mint'], 'Volunteers & Partnerships':['hands','orange'],
   'Volunteer':['heart','mint'], 'Partner & Sponsor':['hands','blue'], 'Support MCC':['community','orange'],

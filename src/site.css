@@ -4,7 +4,7 @@
 .registration-status{margin:14px 0 0;font-size:14px;line-height:1.5}
 .registration-detail{max-width:1250px;margin:0 auto;padding:0 5% 24px}
 .registration-status .status-message{font-size:14px!important;margin:0 0 10px!important}
-.registration-status .register,.registration-status .registration-contact{background:var(--orange);color:var(--ink)}
+.registration-status .register,.registration-status .registration-contact{background:var(--orange);color:var(--dark)}
 .registration-status .button{max-width:100%;white-space:normal}
 .registration-status .registration-note{font-size:13px;line-height:1.5}
 .contact-form{max-width:850px}.contact-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -129,3 +129,25 @@ section[id^="P1-"] .card p{font-size:15px;line-height:1.55;margin:8px 0 16px}
 @media(max-width:700px){#P1-1a{grid-template-columns:1fr;gap:20px;padding:18px;margin-bottom:12px}#P1-1a .button{width:100%;text-align:center}#P1-1a h2{font-size:25px}#P1-3 .card>.button{font-size:13px;padding:10px 12px;white-space:normal;text-align:center;max-width:100%}#P1-3 .card>.button span{flex-shrink:0}}
 
 .footer-credit{max-width:1150px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#c9b8bb}
+
+/* December 2026 improvements */
+#P1-1a .actions{margin-top:16px;gap:12px}
+#P1-1a .home-rc-caption{font-size:13px;margin:8px 0 0;color:#e9dcdc}
+.program-direct-links{list-style:none;padding:0;margin:0 0 16px;font-size:15px}
+.program-direct-links li{border-top:1px solid #e7dedb}
+.program-direct-links a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}
+.breadcrumb,.js nav.breadcrumb{display:block;max-width:1250px;margin:auto;padding:16px 5% 0;font-size:14px}
+.breadcrumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px 8px;margin:0;padding:0}
+.breadcrumb li+li::before{content:"/";margin-right:8px;color:#70545a}
+.breadcrumb a,.breadcrumb span{font-size:14px;font-weight:normal;border:0}
+.breadcrumb a{text-decoration:underline}
+.footer-legal{max-width:1150px;margin:18px auto 0;font-size:13px;line-height:1.5;color:#e2d5d7}
+.session-note{font-size:15px;border-top:1px solid #e7dedb;padding-top:12px;margin-bottom:0}
+.card .session-note{margin-bottom:16px}
+.related-links a{display:inline-flex;align-items:center;min-height:44px;margin-left:10px}
+.donate-notice{background:#fff;border-left:4px solid var(--crimson);border-radius:0 8px 8px 0;padding:20px 22px;margin:0 0 22px;max-width:850px}
+.donate-notice h3{margin-top:0}.donate-notice p{margin:8px 0}
+summary:focus-visible{outline:3px solid #126080;outline-offset:3px}
+/* The blue focus ring is hard to see on dark backgrounds. */
+footer a:focus-visible,.dark-section a:focus-visible,#P1-1a a:focus-visible,.feature-callout a:focus-visible,.rc-hero a:focus-visible{outline-color:var(--mint)}
+@media(max-width:700px){#P1-3 .program-direct-links{grid-column:1/-1;margin:4px 0 8px}#P1-3 .photo-group{grid-row:1/3}#P1-3 .card>.button{grid-column:1/-1}.breadcrumb,.js nav.breadcrumb{padding:14px 6% 0}}

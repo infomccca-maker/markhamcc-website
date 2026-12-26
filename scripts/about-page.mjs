@@ -1,3 +1,4 @@
+import {LEGAL_IDENTITY,NO_TAX_RECEIPTS} from './legal-identity.mjs';
 export function aboutPage({intro,section,cards,link}) {
  const approved={status:'Approved',decision:'User-supplied About narrative; see ABOUT_PAGE_REVIEW.md. Selected photo publication approved by MCC, October 17, 2026.'};
  return '<div class="about-page">'+
@@ -14,9 +15,9 @@ export function aboutPage({intro,section,cards,link}) {
  ['Our Mission','To bring people together through inclusive programs, shared experiences and community initiatives that strengthen connection, belonging and participation in Markham.'],
  ['Our Vision','A welcoming and connected community where children, youth, families and seniors have opportunities to engage, contribute and thrive.']]),approved)+
  section('P2.3','Creating Opportunities. Building Connections.',cards([
- ['Youth & Sports','Soccer, volleyball, badminton and camps.','programs.html'],
- ['Seniors & Wellness','Gardening, healthy aging and social connection.','seniors-in-bloom.html'],
- ['Skills & Discovery','Creativity, entrepreneurship and STEM.','nextgen.html'],
+ ['Youth & Sports','Year-round soccer, Scouts and seasonal camps.','programs.html#P3-1'],
+ ['Seniors & Wellness','Gardening, healthy aging and social connection.','programs.html#P3-2'],
+ ['Skills & Discovery','Creativity, entrepreneurship and STEM.','programs.html#P3-3'],
  ['Community Celebrations','Cultural celebrations and shared experiences.','events.html']]),approved)+
  section('P2.4','What Makes MCC Different?',cards([
  ['Youth Development','Creating opportunities for young people to develop confidence, skills, leadership and friendships.'],
@@ -28,7 +29,8 @@ export function aboutPage({intro,section,cards,link}) {
  <p>We believe volunteering is more than giving time. It is an opportunity to develop leadership, build friendships and make a meaningful difference.</p>${link('Volunteer With MCC','get-involved.html#P8-1')}`,approved)+
  section('P2.6','Stronger Through Partnership.',cards([
  ['City of Markham','Through its partnership with the City of Markham at Aaniin Community Centre, MCC brings seniors together for social activities, wellness programs, learning opportunities and community workshops.'],
- ['Islamic Society of Markham (ISM)','ISM is a community partner and program collaborator. MCC helped initiate the Scouts program; ISM currently manages it.'],
+ ['Islamic Society of Markham (ISM)','ISM is a community partner and program collaborator.'],
  ['Community Champions','Khalid Usman is MCC’s first individual donor and early supporter.']]),approved)+
+ section('P2.8','Who Operates MCC',`<p>${LEGAL_IDENTITY}</p><p>${NO_TAX_RECEIPTS}</p>${link('How Donations Work','donate.html')}`,approved)+
  section('P2.7','Your Community. Your Opportunity to Make a Difference.',`<div class="actions">${link('Get Involved','get-involved.html')}${link('Explore Programs','programs.html')}</div>`,approved)+'</div>';
 }
