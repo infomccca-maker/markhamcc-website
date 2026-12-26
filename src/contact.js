@@ -7,7 +7,8 @@ if(form){
  const params=new URLSearchParams(location.search),program=params.get('program');
  if(params.get('subject')==='registration'&&program&&[...fields.programId.options].some(o=>o.value===program)){
   fields.subject.value='Program Registration';fields.programId.value=program;
-  fields.message.value=`Hello MCC, I would like to register for ${fields.programId.selectedOptions[0].textContent}. Please share registration details.`;
+  const chosen=fields.programId.selectedOptions[0],name=chosen.textContent;
+  fields.message.value=chosen.dataset.enquiry==='future'?`Hello MCC, I would like to ask about future ${name} sessions. Please let me know when new dates are confirmed.`:`Hello MCC, I would like to ask about availability for ${name}. Please share the dates, eligibility and any fees.`;
  }
  const enquirySubjects={volunteering:'Volunteering',partnership:'Partnerships',sponsorship:'Sponsorship & Donations',events:'Events & Activities'};
  if(enquirySubjects[params.get('subject')]){

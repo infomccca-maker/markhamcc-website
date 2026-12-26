@@ -17,5 +17,11 @@ sample.eventDetails.activities[0].registrationApproved=true;
 assert.ok(renderRC(sample).includes('class="button register"'));
 sample.status='Completed';assert.ok(!renderRC(sample).includes('class="button register"'));assert.ok(!renderRC(sample).includes('Registration Opening Soon'));
 sample.status='Closed';assert.ok(!renderRC(sample).includes('class="button register"'));
+// Only an open event may link to the registration site from this page.
+const site='https://rc2027.markhamcc.ca/';
+assert.ok(renderRC(source).includes(`href="${site}"`));
+for(const status of ['Closed','Completed','Coming Soon',null]){const html=renderRC({...structuredClone(source),status});assert.ok(!html.includes(`href="${site}"`),String(status));assert.ok(!/Registration Now Open|Register Now/.test(html),String(status));}
+// Approved public facts, matched to rc2027.markhamcc.ca on December 26, 2026.
+const lunch=source.eventDetails.schedule.find(s=>/Seniors Eid Lunch/.test(s.title));assert.equal(lunch.title,'Seniors Eid Lunch');assert.match(lunch.time,/2:00 to 3:00/);assert.match(lunch.note,/55[\s\S]*\$10[\s\S]*main event hall/);
 fs.writeFileSync('review/rc2027-data-tests.json',JSON.stringify({draftActivitiesHidden:true,missingUrlInactive:true,donationRejected:true,completedEventInactive:true,permanentUrlUnchanged:true},null,2));
 console.log('PASS: RC draft approval gating, missing registration URL, donation rejection and permanent archive status.');

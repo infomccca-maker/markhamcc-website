@@ -13,3 +13,8 @@
 .impact-page #P7-4{border-left:5px solid var(--crimson)}.impact-looking{display:flex;align-items:center;justify-content:space-between;gap:24px}.impact-looking .button{flex-shrink:0}
 .impact-page .button{min-height:44px;max-width:100%;white-space:normal}.impact-page #P7-8{border-top:4px solid var(--mint)}
 @media(max-width:700px){.impact-page .page-intro{padding-top:30px;padding-bottom:30px}.impact-page .section{padding-top:28px;padding-bottom:28px}.impact-timeline,.impact-grid,.impact-moments,.impact-project{grid-template-columns:1fr;gap:20px}.impact-card{padding:22px}.impact-looking{align-items:flex-start;flex-direction:column}.impact-page h1{font-size:38px}.impact-page .actions{gap:12px}.impact-page #P7-8 .button{width:100%;justify-content:space-between}}
+
+.impact-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 18px}
+.impact-figures>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:4px solid var(--mint);padding-top:14px}
+.impact-figures dt{font-size:16px}.impact-figures dd{margin:0;font-size:34px;font-weight:700;color:var(--crimson);line-height:1.2}
+@media(max-width:700px){.impact-figures{grid-template-columns:1fr;gap:16px}}
